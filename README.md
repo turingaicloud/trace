@@ -21,7 +21,7 @@ In TACC, jobs are typically initiated using `srun` to execute the user's script.
 | File | Description |
 |------|-------------|
 | `tacc_job_table.csv` | All job records (job id, state, submission/start/end times, exit codes, etc.) |
-| `tacc_step_table.csv` | Job steps and their execution status (helpful for pinpointing partial failures) |
+| `tacc_step_table.csv` | Job steps and their execution status |
 
 #### `tacc_job_table.csv` Field Descriptions
 
