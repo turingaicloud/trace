@@ -2,7 +2,19 @@
 
 This dataset contains key Slurm accounting and log files extracted from TACC environment.
 
-## 🗂️ Included Files
+## Understanding Trace Data and Actual Jobs
+
+### Introduction to Main Trace Files
+
+- **Job CSV (`tacc_job_table.csv`)**: This file contains high-level information about each job, such as the job’s ID, resource allocations (e.g., CPUs, GPUs), start and end times, job state, and exit codes. It provides an overview of the job’s execution and resource usage.
+  
+- **Step CSV (`tacc_step_table.csv`)**: This file provides detailed information about each individual job step, including resource usage metrics such as CPU, memory, and disk I/O. Each job step is linked to a job via the `job_db_inx` field and represents specific tasks like the execution of `srun` or the user's script. This file is useful for fine-grained analysis of resource consumption at the step level.
+
+### Relationship Between Jobs and Steps
+
+In TACC, jobs are typically initiated using `srun` to execute the user's script. As a result, each job usually consists of two steps: one representing the `srun` command itself, and the other representing the user’s script. The `srun` step initializes the execution, while the second step corresponds to the execution of the user’s script, such as training a model or running a computational task.
+
+## 🗂️ Files and Field Descriptions
 
 ### 1. Job Execution Data
 
